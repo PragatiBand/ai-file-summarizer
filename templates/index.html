@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI FILE SUMMARIZER</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1 class="page-title">AI FILE SUMMARIZER</h1>
+
+<div class="main-container">
+    <div class="card">
+
+        <form action="/summarize" method="post" enctype="multipart/form-data">
+
+            <div class="top-row">
+
+                <input type="file" name="file" required>
+
+                <select name="length">
+                    <option value="short">Short</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="long">Long</option>
+                </select>
+
+                <div class="toggle-container">
+                    <button type="button" class="toggle-btn active" id="paraBtn">Paragraph</button>
+                    <button type="button" class="toggle-btn" id="bulletBtn">Bullet Points</button>
+                </div>
+
+                <input type="hidden" name="format_type" id="format_type" value="paragraph">
+
+            </div>
+
+            <textarea readonly>
+{% if summary %}
+{{ summary }}
+{% endif %}
+            </textarea>
+
+            <button type="submit" class="submit-btn">Summarize</button>
+
+        </form>
+
+        {% if summary %}
+        <div class="result">
+            <p><strong>Original Words:</strong> {{ original_wc }}</p>
+            <p><strong>Summary Words:</strong> {{ summary_wc }}</p>
+            <p><strong>Accuracy Score:</strong> {{ accuracy }}%</p>
+
+            <form action="/download" method="post">
+                <input type="hidden" name="summary_text" value="{{ summary }}">
+                <button class="download-btn">Download as PDF</button>
+            </form>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const paraBtn = document.getElementById("paraBtn");
+    const bulletBtn = document.getElementById("bulletBtn");
+    const formatInput = document.getElementById("format_type");
+
+    paraBtn.onclick = function() {
+        paraBtn.classList.add("active");
+        bulletBtn.classList.remove("active");
+        formatInput.value = "paragraph";
+    };
+
+    bulletBtn.onclick = function() {
+        bulletBtn.classList.add("active");
+        paraBtn.classList.remove("active");
+        formatInput.value = "bullet";
+    };
+
+});
+</script>
+
+</body>
+</html>

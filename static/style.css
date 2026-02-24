@@ -1,0 +1,119 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #8fc8ec;
+}
+
+/* TITLE */
+.page-title {
+    text-align: center;
+    font-size: 52px;
+    font-weight: 800;
+    margin-top: 60px;
+    color: #020202;
+}
+
+/* CENTER CARD */
+.main-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.card {
+    width: 1000px;
+    background: #eeeeee;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* TOP ROW */
+.top-row {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* FILE + DROPDOWN */
+input[type="file"],
+select {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: #f8f8f8;
+    font-size: 14px;
+}
+
+/* TOGGLE CONTAINER */
+.toggle-container {
+    margin-left: auto;
+    display: flex;
+    background: #dddddd;
+    padding: 5px;
+    border-radius: 40px;
+}
+
+/* TOGGLE BUTTON */
+.toggle-btn {
+    padding: 8px 22px;
+    border: none;
+    background: transparent;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* ACTIVE TOGGLE (SUBTLE WHITE LIKE IMAGE) */
+.toggle-btn.active {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* TEXTAREA */
+textarea {
+    width: 100%;
+    height: 280px;
+    margin-top: 30px;
+    border-radius: 15px;
+    border: 1px solid #d0d0d0;
+    padding: 15px;
+    font-size: 14px;
+    resize: none;
+    background: #fafafa;
+}
+
+/* SUMMARIZE BUTTON (ONLY GREEN ELEMENT) */
+.submit-btn {
+    margin-top: 30px;
+    float: right;
+    padding: 12px 40px;
+    border-radius: 40px;
+    border: none;
+    background: #178a4f;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #136f3f;
+}
+
+/* RESULT */
+.result {
+    margin-top: 40px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.download-btn {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #178a4f;
+    color: white;
+    cursor: pointer;
+}
